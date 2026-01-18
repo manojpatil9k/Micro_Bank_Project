@@ -1,0 +1,48 @@
+<div class="page-container">
+    <div class="page-header">
+        <h1>Transaction History</h1>
+    </div>
+
+    <div class="card">
+        <div class="loading" *ngIf="loading">
+            Loading transactions...
+        </div>
+
+        <div class="transactions-table" *ngIf="!loading && transactions.length > 0">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Type</th>
+                        <th>From Account</th>
+                        <th>To Account</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let transaction of transactions">
+                        <td class="transaction-id">{{ transaction.transactionId }}</td>
+                        <td>{{ transaction.transactionType }}</td>
+                        <td class="account-number">{{ transaction.fromAccountNumber }}</td>
+                        <td class="account-number">{{ transaction.toAccountNumber }}</td>
+                        <td [ngClass]="getAmountClass(transaction)" class="amount">
+                            {{ getTransactionSign(transaction) }}${{ transaction.amount | number:'1.2-2' }}
+                        </td>
+                        <td>
+                            <span class="status-badge" [ngClass]="getTransactionClass(transaction)">
+                                {{ transaction.status }}
+                            </span>
+                        </td>
+                        <td>{{ transaction.createdAt | date:'medium' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="empty-state" *ngIf="!loading && transactions.length === 0">
+            <p>No transactions found</p>
+        </div>
+    </div>
+</div>

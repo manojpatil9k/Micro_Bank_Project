@@ -1,0 +1,87 @@
+@import '../account-list/account-list.component.css';
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+}
+
+.transactions-table {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #f8f9fa;
+}
+
+th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #e0e0e0;
+    color: #666;
+}
+
+tr:hover {
+    background: #f8f9fa;
+}
+
+.transaction-id {
+    font-family: monospace;
+    color: #667eea;
+    font-weight: 600;
+}
+
+.account-number {
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.amount {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.amount-debit {
+    color: #dc3545 !important;
+    font-weight: 700;
+}
+
+.amount-credit {
+    color: #28a745 !important;
+    font-weight: 700;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-badge.completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-badge.failed {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.status-badge.pending {
+    background: #fff3cd;
+    color: #856404;
+}

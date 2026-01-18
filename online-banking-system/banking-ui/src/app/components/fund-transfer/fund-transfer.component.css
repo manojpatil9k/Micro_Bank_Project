@@ -1,0 +1,53 @@
+@import '../account-list/account-list.component.css';
+
+.transfer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.success-message {
+    background: #d4edda;
+    color: #155724;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.info-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    height: fit-content;
+}
+
+.info-card h3 {
+    margin: 0 0 15px 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.info-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.info-card li {
+    padding: 10px 0;
+    color: #666;
+    font-size: 14px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.info-card li:last-child {
+    border-bottom: none;
+}
+
+@media (max-width: 768px) {
+    .transfer-container {
+        grid-template-columns: 1fr;
+    }
+}

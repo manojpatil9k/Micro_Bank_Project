@@ -1,0 +1,38 @@
+<div class="page-container">
+    <div class="page-header">
+        <h1>Notifications</h1>
+        <button class="btn-secondary" (click)="markAllAsRead()" *ngIf="unreadCount > 0">
+            Mark All as Read ({{ unreadCount }})
+        </button>
+    </div>
+
+    <div class="card">
+        <div class="loading" *ngIf="loading">
+            Loading notifications...
+        </div>
+
+        <div class="notifications-list" *ngIf="!loading && notifications.length > 0">
+            <div class="notification-item" *ngFor="let notification of notifications"
+                [class.unread]="notification.status === 'UNREAD'" (click)="markAsRead(notification)">
+                <div class="notification-icon">
+                    {{ notification.type === 'EMAIL' ? '📧' : notification.type === 'SMS' ? '📱' : '🔔' }}
+                </div>
+                <div class="notification-content">
+                    <h3>{{ notification.subject }}</h3>
+                    <p>{{ notification.message }}</p>
+                    <div class="notification-meta">
+                        <span class="date">{{ notification.createdAt | date:'medium' }}</span>
+                        <span class="type-badge">{{ notification.type }}</span>
+                    </div>
+                </div>
+                <div class="notification-status" *ngIf="notification.status === 'UNREAD'">
+                    <span class="unread-dot"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="empty-state" *ngIf="!loading && notifications.length === 0">
+            <p>No notifications</p>
+        </div>
+    </div>
+</div>

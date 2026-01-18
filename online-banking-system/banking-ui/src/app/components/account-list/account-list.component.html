@@ -1,0 +1,64 @@
+<div class="page-container">
+    <div class="page-header">
+        <h1>My Accounts</h1>
+        <button class="btn-primary" (click)="toggleCreateForm()">
+            {{ showCreateForm ? 'Cancel' : '+ New Account' }}
+        </button>
+    </div>
+
+    <div class="create-form-container" *ngIf="showCreateForm">
+        <div class="card">
+            <h2>Create New Account</h2>
+            <form [formGroup]="createAccountForm" (ngSubmit)="createAccount()">
+                <div class="form-group">
+                    <label for="accountType">Account Type</label>
+                    <select id="accountType" formControlName="accountType" class="form-control">
+                        <option value="SAVINGS">Savings Account</option>
+                        <option value="CHECKING">Checking Account</option>
+                        <option value="FIXED_DEPOSIT">Fixed Deposit</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="initialDeposit">Initial Deposit</label>
+                    <input type="number" id="initialDeposit" formControlName="initialDeposit"
+                        placeholder="Enter initial deposit amount" class="form-control" />
+                </div>
+
+                <div class="error-message" *ngIf="errorMessage">
+                    {{ errorMessage }}
+                </div>
+
+                <button type="submit" class="btn-primary" [disabled]="!createAccountForm.valid || loading">
+                    {{ loading ? 'Creating...' : 'Create Account' }}
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="accounts-grid">
+        <div class="account-card" *ngFor="let account of accounts">
+            <div class="account-header">
+                <h3>{{ account.accountType }}</h3>
+                <span class="status-badge" [class.active]="account.status === 'ACTIVE'">
+                    {{ account.status }}
+                </span>
+            </div>
+            <div class="account-number">
+                Account Number: {{ account.accountNumber }}
+            </div>
+            <div class="account-balance">
+                <span class="balance-label">Balance</span>
+                <span class="balance-amount">${{ account.balance | number:'1.2-2' }}</span>
+            </div>
+            <div class="account-footer">
+                <span class="currency">{{ account.currency }}</span>
+                <span class="created-date">Created: {{ account.createdAt | date:'mediumDate' }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="empty-state" *ngIf="accounts.length === 0 && !showCreateForm">
+        <p>No accounts found. Create your first account to get started!</p>
+    </div>
+</div>

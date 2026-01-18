@@ -1,0 +1,19 @@
+<div class="app-container" *ngIf="authService.isAuthenticated()">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <h2>🏦 Online Banking</h2>
+    </div>
+    <div class="nav-links">
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/accounts" routerLinkActive="active">Accounts</a>
+      <a routerLink="/transactions" routerLinkActive="active">Transactions</a>
+      <a routerLink="/transfer" routerLinkActive="active">Transfer</a>
+      <a routerLink="/notifications" routerLinkActive="active">Notifications</a>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </nav>
+</div>
+
+<div class="main-content">
+  <router-outlet></router-outlet>
+</div>

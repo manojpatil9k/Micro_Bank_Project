@@ -1,0 +1,64 @@
+<div class="page-container">
+    <div class="page-header">
+        <h1>Fund Transfer</h1>
+    </div>
+
+    <div class="transfer-container">
+        <div class="card">
+            <h2>Transfer Money</h2>
+
+            <form [formGroup]="transferForm" (ngSubmit)="onSubmit()">
+                <div class="form-group">
+                    <label for="fromAccount">From Account</label>
+                    <select id="fromAccount" formControlName="fromAccountNumber" class="form-control">
+                        <option value="">Select source account</option>
+                        <option *ngFor="let account of accounts" [value]="account.accountNumber">
+                            {{ account.accountType }} - {{ account.accountNumber }} (Balance: ${{ account.balance |
+                            number:'1.2-2' }})
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="toAccount">To Account Number</label>
+                    <input type="text" id="toAccount" formControlName="toAccountNumber"
+                        placeholder="Enter recipient account number" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount</label>
+                    <input type="number" id="amount" formControlName="amount" placeholder="Enter amount to transfer"
+                        class="form-control" step="0.01" />
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description (Optional)</label>
+                    <textarea id="description" formControlName="description" placeholder="Add a note for this transfer"
+                        class="form-control" rows="3"></textarea>
+                </div>
+
+                <div class="success-message" *ngIf="successMessage">
+                    ✓ {{ successMessage }}
+                </div>
+
+                <div class="error-message" *ngIf="errorMessage">
+                    {{ errorMessage }}
+                </div>
+
+                <button type="submit" class="btn-primary" [disabled]="!transferForm.valid || loading">
+                    {{ loading ? 'Processing...' : 'Transfer Funds' }}
+                </button>
+            </form>
+        </div>
+
+        <div class="info-card">
+            <h3>Transfer Information</h3>
+            <ul>
+                <li>✓ Transfers are processed instantly</li>
+                <li>✓ You will receive a confirmation notification</li>
+                <li>✓ Transaction history is updated in real-time</li>
+                <li>✓ Ensure sufficient balance in source account</li>
+            </ul>
+        </div>
+    </div>
+</div>
